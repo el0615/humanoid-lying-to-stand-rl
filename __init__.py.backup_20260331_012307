@@ -1,0 +1,24 @@
+
+##
+# G1 Host Standup
+##
+
+gym.register(
+    id="Isaac-G1-Host-Standup-v0",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "env_cfg_entry_point": f"{agents.__name__}.rsl_rl.g1:G1HostStandupEnvCfg",
+        "rsl_rl_cfg_entry_point": f"{agents.__name__}.rsl_rl:OnPolicyRunnerCfg",
+    },
+)
+
+gym.register(
+    id="Isaac-G1-Host-Standup-Play-v0",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "env_cfg_entry_point": f"{agents.__name__}.rsl_rl.g1:G1HostStandupEnvCfg_PLAY",
+        "rsl_rl_cfg_entry_point": f"{agents.__name__}.rsl_rl:OnPolicyRunnerCfg",
+    },
+)
